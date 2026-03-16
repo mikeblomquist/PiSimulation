@@ -1,0 +1,10 @@
+{
+  "name": "pi-simulation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Buffon's needle simulation with empirical pi estimation",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

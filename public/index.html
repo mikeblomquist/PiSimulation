@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buffon Needle Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="layout">
+      <header class="hero reveal">
+        <p class="eyebrow">Monte Carlo Geometry</p>
+        <h1>Buffon Needle Lab</h1>
+        <p class="hero-text">
+          Drop random needles, compare estimators, and watch empirical convergence toward pi.
+        </p>
+      </header>
+
+      <section class="panel controls reveal delay-1">
+        <h2>Simulation Controls</h2>
+        <form id="controls-form" class="controls-grid">
+          <label>
+            Needle Length L
+            <input id="needle-length" type="number" min="0.0001" step="0.01" value="1" required />
+          </label>
+          <label>
+            Line Spacing D
+            <input id="line-spacing" type="number" min="0.0001" step="0.01" value="1" required />
+          </label>
+          <label>
+            Needles
+            <input id="sample-count" type="number" min="10" max="100000" step="10" value="50000" required />
+          </label>
+          <label>
+            Convergence Step
+            <input id="convergence-step" type="number" min="10" max="10000" step="10" value="1000" required />
+          </label>
+          <label>
+            Seed (optional)
+            <input id="seed" type="text" placeholder="e.g. 42" />
+          </label>
+          <label>
+            Mode
+            <select id="mode">
+              <option value="batch">Fast Batch</option>
+              <option value="animate">Live Animation</option>
+            </select>
+          </label>
+          <label>
+            Animation Speed
+            <input id="animation-speed" type="range" min="10" max="3000" step="10" value="450" />
+            <span id="animation-speed-value">450 trials/frame</span>
+          </label>
+        </form>
+
+        <div class="actions">
+          <button id="run-btn" type="button">Run Simulation</button>
+          <button id="reset-btn" type="button" class="ghost">Reset</button>
+          <button id="export-btn" type="button" class="ghost">Export Plot PNG</button>
+        </div>
+
+        <p id="status" class="status">Ready.</p>
+      </section>
+
+      <section class="panel metrics reveal delay-2">
+        <h2>Estimator Comparison</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Standard Buffon Estimator</h3>
+            <p class="metric"><span id="standard-pi">-</span></p>
+            <p>Abs Error: <span id="standard-abs-error">-</span></p>
+            <p>Rel Error: <span id="standard-rel-error">-</span></p>
+            <p>Touch Probability: <span id="touch-probability">-</span></p>
+            <p class="note" id="standard-note">Valid for L <= D.</p>
+          </article>
+
+          <article class="card">
+            <h3>Inside/Touching Ratio</h3>
+            <p class="metric"><span id="raw-ratio">-</span></p>
+            <p>Pi from Ratio Transform: <span id="ratio-pi">-</span></p>
+            <p>Abs Error: <span id="ratio-abs-error">-</span></p>
+            <p>Rel Error: <span id="ratio-rel-error">-</span></p>
+            <p class="note">Transform uses pi = 2 * (ratio + 1) when L = D.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel visuals reveal delay-3">
+        <h2>Needle Board</h2>
+        <canvas id="board-canvas" width="1100" height="340" aria-label="Needle board"></canvas>
+      </section>
+
+      <section class="panel visuals reveal delay-4">
+        <h2>Convergence Plot</h2>
+        <canvas id="chart-canvas" width="1100" height="360" aria-label="Convergence chart"></canvas>
+      </section>
+
+      <section class="panel reveal delay-5">
+        <h2>Running Convergence Table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trial</th>
+                <th>Touches</th>
+                <th>Inside</th>
+                <th>Standard Pi</th>
+                <th>Ratio Pi</th>
+              </tr>
+            </thead>
+            <tbody id="convergence-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
